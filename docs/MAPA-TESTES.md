@@ -55,6 +55,7 @@ Documento de rastreabilidade entre specs Playwright, rotas e cenários.
 | `google-calendar.funcional.spec.ts` | **GC-01–13** — sync Perfil / Agenda / Integrações (mock) |
 | `pacientes.funcional.spec.ts` | PAC-LIST/Novo + **PAC-CRUD-01** create/delete |
 | `pacientes.listagem.funcional.spec.ts` | **PAC-LIST-MAP-01**, **PAC-LIST-12–21** — CRUD listagem, filtros, atalhos, modelos, consulta |
+| `pacientes.busca-rapida.funcional.spec.ts` | **PAC-QS-01–11** — busca rápida global Ctrl/Cmd+K por nome, CPF e telefone: abrir prontuário, não encontrado, Esc, clique fora, toggle, termo curto e falha de API |
 | `pacientes.crud.funcional.spec.ts` | **PAC-CRUD-02** — cadastro/edição/exclusão via UI |
 | `prontuario.informacoes.funcional.spec.ts` | **PAC-PRONT-INFO-MAP/01** — mapeamento e edição |
 | `prontuario.plano-ficha.funcional.spec.ts` | **PAC-PRONT-PLANO-MAP/01–02** — plano aprovado e ficha clínica |
