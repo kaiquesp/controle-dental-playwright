@@ -58,6 +58,7 @@ Documento de rastreabilidade entre specs Playwright, rotas e cenários.
 | `pacientes.busca-rapida.funcional.spec.ts` | **PAC-QS-01–11** — busca rápida global Ctrl/Cmd+K por nome, CPF e telefone: abrir prontuário, não encontrado, Esc, clique fora, toggle, termo curto e falha de API |
 | `pacientes.crud.funcional.spec.ts` | **PAC-CRUD-02** — cadastro/edição/exclusão via UI |
 | `prontuario.informacoes.funcional.spec.ts` | **PAC-PRONT-INFO-MAP/01** — mapeamento e edição |
+| `prontuario.categorias.funcional.spec.ts` | **PAC-CAT-01–08** — categorias do paciente: criar com cor, validação, duplicada, várias tags, desmarcar, editar, filtro da lista por categoria e falha ao carregar |
 | `prontuario.plano-ficha.funcional.spec.ts` | **PAC-PRONT-PLANO-MAP/01–02** — plano aprovado e ficha clínica |
 | `prontuario.orcamentos.funcional.spec.ts` | **PAC-PRONT-ORC-MAP/01–07** — CRUD orçamento, contrato, documento, boleto; **PAC-PRONT-ORC-SEC-01** — preview do contrato não executa script (XSS) |
 | `prontuario.tratamentos.funcional.spec.ts` | **PAC-PRONT-TRAT-MAP/01–05**, **PAC-PRONT-TRAT-NOTE-01–03** — CRUD tratamento, odontograma e anotações |
