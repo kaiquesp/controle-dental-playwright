@@ -26,6 +26,9 @@ test.describe('Shell — interações de navegação', () => {
 
   test('[SHELL-FUNC-03] sidebar navega entre módulos principais', async ({ page, appShell }) => {
     for (const item of SIDEBAR_MENU_ITEMS.slice(0, 4)) {
+      if ('optional' in item && (await appShell.sidebarLink(item.label).count()) === 0) {
+        continue;
+      }
       await appShell.navigateViaSidebar(item.label);
       await expect(page).toHaveURL(item.pathPattern);
       await appShell.dismissBlockingModals();

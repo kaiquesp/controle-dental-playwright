@@ -36,12 +36,14 @@ test.describe('Financeiro — boletos CRUD', () => {
     const patientName = e2eName('Boleto');
     patientId = await createPatientByApi(request, authToken, patientName);
 
-    const novoLink = page.getByRole('link', { name: /Novo boleto/i });
-    await expect(novoLink).toBeVisible({ timeout: 15_000 });
-    await expect(novoLink).toHaveAttribute('href', /pacientes/);
-    await novoLink.click();
+    const novoButton = page.getByRole('button', { name: /Novo boleto/i }).first();
+    await expect(novoButton).toBeVisible({ timeout: 15_000 });
+    await novoButton.click();
+    const dialog = page.locator('.fin-boletos-novo-modal');
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('textbox', { name: /Paciente/i }).fill(patientName);
+    await dialog.getByRole('option', { name: patientName }).getByRole('button').click();
     await expect(page).toHaveURL(/\/pacientes/);
-    await expect(page.getByText(/paciente|buscar/i).first()).toBeVisible();
   });
 
   test('[FIN-BOL-03] filtrar status e buscar mantém tela estável', async ({ page, financeiroPage }) => {

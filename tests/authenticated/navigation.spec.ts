@@ -12,6 +12,12 @@ test.describe('Navegação autenticada — sidebar', () => {
 
   for (const item of SIDEBAR_MENU_ITEMS) {
     test(`navega para ${item.label} via sidebar`, async ({ page, appShell }) => {
+      if ('optional' in item) {
+        test.skip(
+          (await appShell.sidebarLink(item.label).count()) === 0,
+          `Módulo "${item.label}" não habilitado para o tenant E2E`
+        );
+      }
       await appShell.clickSidebarItem(item.label, item.pathPattern);
       await appShell.expectAuthenticatedShell();
       await expect(page).toHaveURL(item.pathPattern);

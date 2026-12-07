@@ -73,7 +73,7 @@ test.describe('Pacientes — listagem funcional', () => {
 
   test('[PAC-LIST-09] atalho em débito', async ({ pacientesListPage, page }) => {
     await pacientesListPage.clickShortcut(/Em débito/i);
-    await expect(page.getByText(/débito|pendência|financeir/i).first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('main').getByText(/débito|pendência|financeir/i).and(page.locator(':visible')).first()).toBeVisible({ timeout: 10_000 });
   });
 
   test('[PAC-LIST-19] gerenciar modelos de mensagem', async ({ pacientesListPage, page }) => {

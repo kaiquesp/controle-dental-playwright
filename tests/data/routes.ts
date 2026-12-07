@@ -41,7 +41,7 @@ export const UNKNOWN_ROUTE_404 = '/rota-inexistente-e2e-404';
 export const SIDEBAR_MENU_ITEMS = [
   { label: 'Agenda', pathPattern: /\/agenda/ },
   { label: 'Pacientes', pathPattern: /\/pacientes/ },
-  { label: 'Controle de prótese', pathPattern: /\/controle-protese/ },
+  { label: 'Controle de prótese', pathPattern: /\/controle-protese/, optional: true },
   { label: 'Financeiro', pathPattern: /\/financeiro/ },
   { label: 'Estoque', pathPattern: /\/estoque/ },
   { label: 'Relatorios', pathPattern: /\/relatorios/ },

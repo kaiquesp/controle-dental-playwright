@@ -293,6 +293,11 @@ export class ProntuarioPage {
   async editarOrcamento(descricao: string, novoTexto: string): Promise<void> {
     const row = this.orcamentoRow(descricao);
     await expect(row.first()).toBeVisible({ timeout: 20_000 });
+    // O modal recarrega o orçamento ao abrir e repõe o formulário; preencher antes disso perde a edição.
+    const detailLoaded = this.page.waitForResponse(
+      (res) => res.request().method() === 'GET' && /\/orcamentos\/\d+(\?|$)/.test(res.url()) && res.ok(),
+      { timeout: 20_000 }
+    );
     const editBtn = row.first().getByRole('button', { name: /^Editar$/i });
     if (await editBtn.isVisible().catch(() => false)) {
       await editBtn.click();
@@ -301,6 +306,7 @@ export class ProntuarioPage {
       await this.page.getByRole('menuitem', { name: /^Editar$/i }).click();
     }
     await expectDialogOpen(this.page, /editar orçamento|orçamento/i);
+    await detailLoaded;
 
     const dialog = this.page
       .getByRole('dialog', { name: /Editar orçamento/i })
