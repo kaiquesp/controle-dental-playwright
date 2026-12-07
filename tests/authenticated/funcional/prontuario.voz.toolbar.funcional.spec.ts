@@ -13,6 +13,7 @@ import {
   installFakeVoiceBrowser,
   say,
   speechError,
+  speechPersistentNetworkError,
   speechSessionEnd,
   voiceStats,
   type FakeVoiceBrowserOptions,
@@ -789,7 +790,7 @@ test.describe('Prontuário — Assistente IA por Voz — Barra, créditos e erro
       await voice.openNovoRegistro();
       await expect(voice.recordButton('registro')).not.toContainText('1 crédito');
       await voice.startRecording('registro');
-      await speechError(page, 'network');
+      await speechPersistentNetworkError(page);
       await voice.expectVoiceToast('warn', /O reconhecimento de voz do navegador falhou\. Clique em .* novamente para usar a IA \(consome 1 crédito\)\./);
       await expect(voice.recordButton('registro')).toHaveAttribute('aria-pressed', 'false');
       await expect(voice.recordButton('registro')).toHaveText(/Preencher por voz\s*· 1 crédito/);
@@ -805,7 +806,7 @@ test.describe('Prontuário — Assistente IA por Voz — Barra, créditos e erro
       const { voice } = await openTab({ page, appShell, prontuarioPage });
       await voice.openNovoRegistro();
       await voice.startRecording('registro');
-      await speechError(page, 'network');
+      await speechPersistentNetworkError(page);
       await expect(voice.voiceToast('warn').first()).toBeVisible();
       await expect(voice.voiceToast('warn').first()).toContainText('Preencher por voz', { timeout: 3_000 });
     });
@@ -830,7 +831,7 @@ test.describe('Prontuário — Assistente IA por Voz — Barra, créditos e erro
       const { voice } = await openTab({ page, appShell, prontuarioPage }, { mediaRecorder: 'none' });
       await voice.openNovoRegistro();
       await voice.startRecording('registro');
-      await speechError(page, 'network');
+      await speechPersistentNetworkError(page);
       await voice.expectVoiceToast('error', 'O reconhecimento de voz do navegador falhou.');
       await expect(voice.voiceToast('warn')).toHaveCount(0);
       await expect(voice.voiceToast('error').first()).not.toContainText('consome 1 crédito');

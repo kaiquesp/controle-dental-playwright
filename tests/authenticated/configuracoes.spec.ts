@@ -27,7 +27,7 @@ test.describe('Configurações — hub', () => {
     await expect(page.locator('app-configuracoes-content, .config').first()).toBeVisible({
       timeout: 30_000,
     });
-    await expect(page.getByText(/Conta e sistema|Gestão da clínica/i).first()).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Seções' }).getByText('Minha conta').first()).toBeVisible();
   });
 
   test('[CFG-01] exibe navegação por abas internas', async ({ page }) => {

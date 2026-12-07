@@ -166,6 +166,6 @@ export const CONFIG_API = {
 
 export const CONFIG_SCREEN_MAP: ScreenMap = {
   headings: [/Configurações/i],
-  texts: [/Conta e sistema|Gestão da clínica|Prontuário e clínico/i],
+  texts: [/Minha conta|Clínica|Modelos e catálogo/i],
   buttons: [/Meu perfil/i, /Dados da clínica/i],
 };

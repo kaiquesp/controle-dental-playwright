@@ -553,6 +553,17 @@ export async function speechError(page: Page, code: string): Promise<void> {
   await page.evaluate((c) => window.__voice.error(c), code);
 }
 
+/** O app reabre a sessão após falhas passageiras de rede (até 2 vezes); só a falha seguinte vira erro. */
+const SPEECH_TRANSIENT_RETRIES = 2;
+
+export async function speechPersistentNetworkError(page: Page): Promise<void> {
+  for (let attempt = 0; attempt < SPEECH_TRANSIENT_RETRIES; attempt++) {
+    await speechError(page, 'network');
+    await speechSessionEnd(page);
+  }
+  await speechError(page, 'network');
+}
+
 export async function speechSessionEnd(page: Page): Promise<void> {
   await page.evaluate(() => window.__voice.end());
 }

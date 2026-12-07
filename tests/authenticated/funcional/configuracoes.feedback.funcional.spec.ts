@@ -17,6 +17,7 @@ test.describe('Configurações — Feedback sucesso e erros', () => {
 
   test('[CFG-FB-01] perfil — submit senha vazia exibe validação', async ({ page, configuracoesPage }) => {
     await configuracoesPage.openSection('Meu perfil');
+    await configuracoesPage.openPerfilSecurityTab();
     const senhaAtual = page.locator(CONFIG_FORM_IDS.perfil.senhaAtual);
     await senhaAtual.scrollIntoViewIfNeeded();
     await expect(senhaAtual).toBeVisible({ timeout: 15_000 });

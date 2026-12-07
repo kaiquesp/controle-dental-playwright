@@ -38,6 +38,13 @@ export class ConfiguracoesPage {
     await expect(tab).toHaveClass(/config__tab--active/, { timeout: 10_000 });
   }
 
+  async openPerfilSecurityTab(): Promise<void> {
+    const tab = this.page.getByRole('tab', { name: 'Segurança' });
+    await expect(tab).toBeVisible({ timeout: 20_000 });
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-selected', 'true', { timeout: 10_000 });
+  }
+
   async expectSectionContent(pattern: RegExp): Promise<void> {
     const main = this.page.locator('main');
     await expect(main.getByText(pattern).and(this.page.locator(':visible')).first()).toBeVisible({

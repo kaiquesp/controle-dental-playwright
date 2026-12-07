@@ -10,9 +10,10 @@ test.describe('Configurações — Meu perfil', () => {
     await configuracoesPage.openSection('Meu perfil');
   });
 
-  test('[CFG-FUNC-01] perfil exibe campos editáveis', async ({ page }) => {
+  test('[CFG-FUNC-01] perfil exibe campos editáveis', async ({ page, configuracoesPage }) => {
     await expect(page.locator(CONFIG_FORM_IDS.perfil.nome)).toBeVisible({ timeout: 15_000 });
     await expect(page.locator(CONFIG_FORM_IDS.perfil.email)).toBeVisible();
+    await configuracoesPage.openPerfilSecurityTab();
     await expect(page.locator(CONFIG_FORM_IDS.perfil.senhaAtual)).toBeVisible();
     await expect(page.locator(CONFIG_FORM_IDS.perfil.senhaNova)).toBeVisible();
     await expect(page.locator(CONFIG_FORM_IDS.perfil.senhaConf)).toBeVisible();
@@ -34,7 +35,8 @@ test.describe('Configurações — Meu perfil', () => {
     await expectNoErrorToast(page);
   });
 
-  test('[CFG-03] formulário de senha exige campos ao submeter vazio', async ({ page }) => {
+  test('[CFG-03] formulário de senha exige campos ao submeter vazio', async ({ page, configuracoesPage }) => {
+    await configuracoesPage.openPerfilSecurityTab();
     const senhaAtual = page.locator(CONFIG_FORM_IDS.perfil.senhaAtual);
     await senhaAtual.scrollIntoViewIfNeeded();
     await expect(senhaAtual).toBeVisible({ timeout: 15_000 });
